@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-ZKH | ИИ на защите граждан</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        /* Анимация вращения для загрузки */
+        .loader { border-top-color: #60a5fa; animation: spinner 1.5s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Фон с мягким градиентом, чтобы буквы не сливались */
+        body {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc; /* Очень светлый текст */
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen">
+
+    <!-- Шапка -->
+    <header class="p-6 flex justify-between items-center border-b border-slate-700 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="text-2xl font-black text-blue-400 tracking-tighter">ЖКХ-РОБОТ</div>
+        <div class="flex items-center space-x-2">
+            <span class="w-3 h-3 bg-green-500 rounded-full shadow-[0_0_10px_#22c55e]"></span>
+            <span class="text-sm font-medium">ИИ-Агенты активны</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto py-12 px-6">
+        
+        <!-- Блок с картинкой и призывом -->
+        <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+            <div>
+                <h1 class="text-5xl font-extrabold leading-tight mb-6 text-white">
+                    Закон на стороне <span class="text-blue-400">простого гражданина</span>
+                </h1>
+                <p class="text-lg text-slate-300 leading-relaxed mb-6">
+                    Наши ИИ-агенты не знают страха перед чиновниками. Загрузите проблему — остальное сделает алгоритм: от жалобы до победы в суде.
+                </p>
+                <div class="bg-blue-600/20 border-l-4 border-blue-500 p-4 rounded-r">
+                    <p class="italic text-blue-100 italic">"Справедливость — это расчет, выполненный без ошибок."</p>
+                </div>
+            </div>
+            <div class="relative">
+                <!-- Картинка правосудия -->
+                <img src="https://freepik.com" 
+                     alt="Правосудие" 
+                     class="rounded-2xl shadow-2xl shadow-blue-500/20 border border-slate-700">
+                <div class="absolute -bottom-4 -right-4 bg-slate-800 p-4 rounded-lg border border-slate-600 shadow-xl">
+                    <p class="text-xs text-slate-400 uppercase tracking-widest">Мощность системы</p>
+                    <p class="text-xl font-bold text-blue-400 underline">9.8 Petaflops</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Поле ввода (Центр управления) -->
+        <div id="input-section" class="bg-slate-800/50 p-8 rounded-3xl border border-slate-700 backdrop-blur-sm shadow-inner">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <span class="mr-3">🚀</span> Опишите ситуацию:
+            </h2>
+            <textarea id="user-issue" 
+                class="w-full h-48 p-6 bg-slate-900 border border-slate-600 rounded-2xl focus:border-blue-400 outline-none text-white text-lg placeholder:text-slate-600 transition-all shadow-lg" 
+                placeholder="Пример: В моей квартире +12 градусов, а управляющая компания 'Уют' утверждает, что всё в норме..."></textarea>
+            
+            <button onclick="startAI()" 
+                class="mt-8 w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 py-5 rounded-2xl font-black text-xl uppercase tracking-widest transition-all active:scale-95 shadow-xl shadow-blue-900/40">
+                Запустить процесс правосудия
+            </button>
+        </div>
+
+        <!-- Процесс работы (скрыт) -->
+        <div id="ai-process" class="hidden space-y-4">
+            <div class="text-center py-10">
+                <div class="loader inline-block w-12 h-12 border-4 border-slate-700 rounded-full mb-4"></div>
+                <h3 class="text-3xl font-bold">ИИ-агенты в работе...</h3>
+            </div>
+            
+            <div id="steps-container" class="max-w-2xl mx-auto space-y-4">
+                <!-- Шаги будут появляться тут -->
+            </div>
+
+            <div id="payment-block" class="hidden mt-12 p-10 bg-gradient-to-br from-blue-900/40 to-slate-800 border-2 border-blue-500 rounded-3xl text-center shadow-2xl">
+                <h3 class="text-3xl font-black mb-4 uppercase">Результат готов!</h3>
+                <p class="text-xl text-slate-200 mb-8 font-light leading-relaxed">
+                    Юридический анализ подтвердил нарушение. Исковое заявление сформировано автоматически.
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <button class="bg-white text-slate-900 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition">
+                        Оплата картой (499₽)
+                    </button>
+                    <button class="bg-orange-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-orange-400 transition shadow-lg shadow-orange-900/40">
+                        Оплата Криптовалютой (USDT/BTC)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function addStep(text, delay) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const container = document.getElementById('steps-container');
+                    const div = document.createElement('div');
+                    div.className = "flex items-center p-4 bg-slate-800/80 border border-blue-900/50 rounded-xl animate-bounce-short";
+                    div.innerHTML = `<span class="mr-3 text-blue-400">✔</span> <span>${text}</span>`;
+                    container.appendChild(div);
+                    resolve();
+                }, delay);
+            });
+        }
+
+        async function startAI() {
+            const issue = document.getElementById('user-issue').value;
+            if (!issue) return alert("Опишите вашу беду!");
+
+            document.getElementById('input-section').classList.add('hidden');
+            document.getElementById('ai-process').classList.remove('hidden');
+
+            await addStep("Анализ законодательства (ЖК РФ, Постановление №354)...", 2000);
+            await addStep("Поиск судебных прецедентов по вашему региону...", 1500);
+            await addStep("Генерация претензии в Управляющую компанию...", 1500);
+            await addStep("Подготовка иска в районный суд...", 1000);
+            
+            document.getElementById('payment-block').classList.remove('hidden');
+        }
+    </script>
+async function startAI() {
+    const issue = document.getElementById('user-issue').value;
+    if (!issue) return alert("Опишите вашу проблему!");
+
+    // Показываем процесс
+    document.getElementById('input-section').classList.add('hidden');
+    document.getElementById('ai-process').classList.remove('hidden');
+
+    try {
+        // ОТПРАВКА ДАННЫХ НА ВАШ PYTHON-СЕРВЕР
+        const response = await fetch('http://127.0.0', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ issue: issue })
+        });
+        
+        const result = await response.json();
+        console.log("Ответ от ИИ-агента:", result);
+
+        // Имитируем этапы для пользователя
+        await addStep("Анализ законодательства через API...", 2000);
+        await addStep("Создание записи в Личном кабинете...", 1500);
+        await addStep("Генерация искового заявления...", 1500);
+        
+        document.getElementById('payment-block').classList.remove('hidden');
+        
+        // Обновляем статус в шапке
+        document.getElementById('user-status').innerText = "Дело №" + result.case.id;
+
+    } catch (error) {
+        console.error("Ошибка связи с сервером:", error);
+        alert("Сервер не отвечает. Проверьте, запущено ли черное окно с Python!");
+    }
+}
+
+async function addStep(text, delay) {
+    return new Promise(resolve => {
+        setTimeout(() => {
+            const container = document.getElementById('steps-container');
+            const div = document.createElement('div');
+            div.className = "flex items-center p-4 bg-slate-800/80 border border-yellow-900/30 rounded-xl mb-2";
+            div.innerHTML = `<span class="mr-3 text-yellow-500">✔</span> <span>${text}</span>`;
+            container.appendChild(div);
+            resolve();
+        }, delay);
+    });
+}
